@@ -1,0 +1,11 @@
+# Normalize text files
+* text=auto
+
+# Keep source and configuration files as LF
+*.py text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+.python-version text eol=lf

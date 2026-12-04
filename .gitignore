@@ -1,0 +1,84 @@
+
+# -----------------------------------
+# Python
+# -----------------------------------
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+build/
+dist/
+
+# -----------------------------------
+# Virtual environments
+# -----------------------------------
+.venv/
+venv/
+env/
+
+# -----------------------------------
+# Testing and code quality
+# -----------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# -----------------------------------
+# Environment variables and secrets
+# -----------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# -----------------------------------
+# ML models and checkpoints
+# -----------------------------------
+artifacts/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# -----------------------------------
+# Generated datasets and results
+# -----------------------------------
+data/
+datasets/
+outputs/
+results/
+logs/
+*.log
+
+# -----------------------------------
+# Jupyter
+# -----------------------------------
+.ipynb_checkpoints/
+
+# -----------------------------------
+# IDE and operating system
+# -----------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -----------------------------------
+# Node.js / React (future frontend)
+# -----------------------------------
+node_modules/
+apps/web/dist/
+apps/web/coverage/
+
+# -----------------------------------
+# Keep dependency lockfiles tracked
+# -----------------------------------
+!uv.lock
+!package-lock.json
