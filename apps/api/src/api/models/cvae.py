@@ -7,7 +7,7 @@ from torch import nn
 class ConditionalVAE(nn.Module):
     """Conditional VAE for generating 60 x 60 topology density fields."""
 
-    def __init__(self, latent_dim=32, cond_dim=32) -> None:
+    def __init__(self, latent_dim: int = 32, cond_dim: int = 32) -> None:
         """Initialize the encoder, decoder, and condition network."""
         super().__init__()
         self.latent_dim = latent_dim
@@ -59,10 +59,14 @@ class ConditionalVAE(nn.Module):
         h = self.fc_dec(torch.cat((z, self.cond_net(c)), dim=1)).reshape(
             -1, 128, 4, 4
         )
-        return self.decoder(h)
+        logits: torch.Tensor = self.decoder(h)
+        return logits
 
     def forward(
-        self, x: torch.Tensor, c: torch.Tensor, sample=True
+        self,
+        x: torch.Tensor,
+        c: torch.Tensor,
+        sample: bool = True,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Perform a CVAE forward pass."""
         mu, logvar = self.encode(x, c)
@@ -75,7 +79,9 @@ class ConditionalVAE(nn.Module):
 
     @torch.no_grad()
     def generate(
-        self, conditions: torch.Tensor, threshold=0.5
+        self,
+        conditions: torch.Tensor,
+        threshold: float = 0.5,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         """Generate topology density fields from conditions."""
         self.eval()

@@ -1,0 +1,20 @@
+services:
+  api:
+    image: mohanelapolu/topai-api:0.1.0
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/artifacts:ro
+    environment:
+      TOPAI_CHECKPOINT_PATH: /artifacts/best_cvae.pt
+    restart: unless-stopped
+
+  frontend:
+    image: mohanelapolu/topai-frontend:0.1.0
+    ports:
+      - "8502:8501"
+    environment:
+      TOPAI_API_URL: http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped
