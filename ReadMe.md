@@ -1,11 +1,11 @@
 # TopAI: AI-powered Optimal Structural Topology Generation Application
 
+<p align="center">
+  <img src="./assets/webapp_image.png" alt="User interface for TopAI application" width="660">
+</p>
+
 
 **TopAI** web application generates optimal structural topology. The structure is a square cantilever beam with one end fixed. This interactive app lets user specify load acting on the cantilever beam. In addition, the user can specify the number of designs and the random seed. Based on user requirement, the application can generate multiples design options for a given load conditions (although some might look similar).
-
-<p align="center">
-  <img src="./assets/webapp_image.png" alt="User interface for TopAI application" width="220">
-</p>
 
 ## TopAI - Application Architecture
 
