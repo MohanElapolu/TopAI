@@ -1,6 +1,7 @@
 """Integration tests for the topology generation endpoint."""
 
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 from fastapi.testclient import TestClient
@@ -44,14 +45,17 @@ def test_generate_endpoint() -> None:
 
 def test_invalid_request() -> None:
     """Verify invalid request parameters are rejected."""
-    with TestClient(app) as client:
-        response = client.post(
-            "/api/v1/generate",
-            json={
-                "load_x": 100,
-                "load_y": 30,
-                "force_angle_deg": -90,
-            },
-        )
+    with patch("api.main.load_cvae"):
+        with TestClient(app) as client:
+            response = client.post(
+                "/api/v1/generate",
+                json={
+                    "load_x": 30,
+                    "load_y": 30,
+                    "force_angle_deg": 90,
+                    "num_samples": 3,
+                    "seed": 42,
+                },
+            )
 
     assert response.status_code == 422
