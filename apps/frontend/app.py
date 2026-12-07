@@ -92,6 +92,7 @@ with left:
 
 plt.close(fig)
 
+
 if st.button("Generate Topologies", type="primary"):
     payload = {
         "load_x": load_x,
@@ -118,18 +119,19 @@ if st.button("Generate Topologies", type="primary"):
 
         st.success("Topologies generated successfully!")
 
-        columns = st.columns(min(num_samples, 3))
+        with right:
+            columns = st.columns(min(num_samples, 4))
 
-        for i, encoded in enumerate(data["images_base64"]):
-            image_bytes = base64.b64decode(encoded)
-            image = Image.open(BytesIO(image_bytes))
+            for i, encoded in enumerate(data["images_base64"]):
+                image_bytes = base64.b64decode(encoded)
+                image = Image.open(BytesIO(image_bytes))
 
-            with columns[i % len(columns)]:
-                st.image(
-                    image,
-                    caption=f"Design {i + 1}",
-                    width=220,
-                )
+                with columns[i % len(columns)]:
+                    st.image(
+                        image,
+                        caption=f"Design {i + 1}",
+                        width=150,
+                    )
 
     except requests.RequestException as exc:
         st.error(f"API request failed: {exc}")
