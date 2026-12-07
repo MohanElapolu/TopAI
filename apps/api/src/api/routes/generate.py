@@ -1,10 +1,9 @@
 """API endpoint for CVAE topology generation."""
 
-from typing import cast
 import base64
+from typing import cast
 
-from fastapi import Response
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 
 from api.schemas import GenerateRequest, GenerateResponse
 from api.services.inference import CVAEInferenceService
@@ -46,13 +45,13 @@ def generate_topology(
         num_samples=payload.num_samples,
     )
 
+
 @router.post("/generate/image")
 def generate_topology_image(
     payload: GenerateRequest,
     request: Request,
 ) -> Response:
     """Generate a topology and return it as a PNG image."""
-
     service = request.app.state.cvae_service
 
     try:

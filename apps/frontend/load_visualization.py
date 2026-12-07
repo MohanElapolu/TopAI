@@ -3,10 +3,10 @@
 import math
 
 import matplotlib.pyplot as plt
-from matplotlib.figure import Figure
-from matplotlib.patches import Rectangle
-from matplotlib.lines import Line2D
 import numpy as np
+from matplotlib.figure import Figure
+from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
 
 
 def plot_loading_conditions(
@@ -85,13 +85,15 @@ def plot_loading_conditions(
 
     legend_elements = [
         Line2D(
-            [0], [0],
+            [0],
+            [0],
             color="blue",
             linewidth=3,
             label="Fixed Support",
         ),
         Line2D(
-            [0], [0],
+            [0],
+            [0],
             color="red",
             linewidth=2,
             label="Applied Force",

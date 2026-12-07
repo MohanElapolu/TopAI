@@ -1,9 +1,9 @@
 """FastAPI application for TopAI."""
 
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
-import os
 
 from fastapi import FastAPI
 
@@ -17,9 +17,7 @@ if checkpoint_env:
     CHECKPOINT_PATH = Path(checkpoint_env)
 else:
     CHECKPOINT_PATH = (
-        Path(__file__).resolve().parents[4]
-        / "artifacts"
-        / "best_cvae.pt"
+        Path(__file__).resolve().parents[4] / "artifacts" / "best_cvae.pt"
     )
 
 

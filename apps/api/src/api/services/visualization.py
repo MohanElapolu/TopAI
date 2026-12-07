@@ -15,9 +15,9 @@ def density_to_base64(density: np.ndarray) -> str:
     if not np.isfinite(density).all():
         raise ValueError("Density must contain finite values.")
 
-    pixels = (
-        255 * (1.0 - np.flipud(np.clip(density, 0.0, 1.0)))
-    ).astype(np.uint8)
+    pixels = (255 * (1.0 - np.flipud(np.clip(density, 0.0, 1.0)))).astype(
+        np.uint8
+    )
 
     image = Image.fromarray(pixels, mode="L")
 

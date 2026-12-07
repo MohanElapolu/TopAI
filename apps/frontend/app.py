@@ -1,8 +1,8 @@
 """Streamlit frontend for TopAI."""
 
 import base64
-from io import BytesIO
 import os
+from io import BytesIO
 
 import matplotlib.pyplot as plt
 import requests

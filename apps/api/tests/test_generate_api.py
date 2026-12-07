@@ -41,6 +41,7 @@ def test_generate_endpoint() -> None:
     assert len(data["images_base64"]) == 2
     assert all(data["images_base64"])
 
+
 def test_invalid_request() -> None:
     """Verify invalid request parameters are rejected."""
     with TestClient(app) as client:
